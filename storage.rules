@@ -9,6 +9,14 @@ service firebase.storage {
       return request.auth != null && 
              firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'LEADER';
     }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
     
     // Candidate photos - only leaders can upload/manage
     match /candidate_photos/{candidatePhotoId} {
@@ -22,6 +30,18 @@ service firebase.storage {
       allow create, update: if isLeader() && 
                              request.resource.size < 5 * 1024 * 1024 && // Max 5MB
                              request.resource.contentType.matches('image/.*'); // Images only
+    }
+
+    // Voter COR uploads - voter can manage their own files, leaders can read for verification
+    match /voter_cors/{userId}/{fileName} {
+      allow read: if isOwner(userId) || isLeader();
+      allow delete: if isOwner(userId) || isLeader();
+      allow create, update: if isOwner(userId) &&
+                             request.resource.size < 10 * 1024 * 1024 &&
+                             (
+                               request.resource.contentType.matches('application/pdf') ||
+                               request.resource.contentType.matches('image/.*')
+                             );
     }
     
     // Default: deny all other access

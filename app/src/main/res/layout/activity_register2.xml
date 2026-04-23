@@ -353,6 +353,121 @@
                     android:text="• Field is required"
                     android:textColor="#8C8CA1"
                     android:textSize="14sp"
+                android:fontFamily="@font/poppins_regular"/>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/textInputLayoutProgram"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:hint="Program"
+                app:placeholderText="Select your Program"
+                style="@style/Widget.App.TextInputLayout.Validation.ExposedDropdown"
+                app:boxBackgroundMode="outline"
+                app:errorIconDrawable="@null"
+                app:popupTheme="@style/ThemeOverlay.App.DropdownMenu">
+                <AutoCompleteTextView
+                    android:id="@+id/inputProgram"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:textColor="#000000"
+                    android:fontFamily="@font/poppins_regular"
+                    android:completionThreshold="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/ProgramRequirements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="12dp">
+                <TextView
+                    android:id="@+id/reqProgram"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="• Select a college first to see program choices"
+                    android:textColor="#8C8CA1"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppins_regular"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tvCorLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Certificate of Registration (COR)"
+                    android:textSize="16sp"
+                    android:textColor="#313131"
+                    android:fontFamily="@font/poppins_regular" />
+
+                <LinearLayout
+                    android:id="@+id/btnUploadCor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/rounded_white_outlined_bg"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="20dp">
+
+                    <ImageView
+                        android:id="@+id/ivCorUpload"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_upload"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:stateListAnimator="@animator/button_press_animator"
+                        app:tint="#313131" />
+
+                    <TextView
+                        android:id="@+id/tvCorUploadText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Upload"
+                        android:textSize="14sp"
+                        android:textColor="#313131"
+                        android:fontFamily="@font/poppins_bold"
+                        android:textAllCaps="false"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp" />
+
+                    <ImageView
+                        android:id="@+id/ivCorRemove"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_toast_error"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:stateListAnimator="@animator/button_press_animator"
+                        app:tint="#313131" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/CorRequirements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="32dp">
+                <TextView
+                    android:id="@+id/reqCor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="• Upload your COR as a PDF or image"
+                    android:textColor="#8C8CA1"
+                    android:textSize="14sp"
                     android:fontFamily="@font/poppins_regular"/>
             </LinearLayout>
 

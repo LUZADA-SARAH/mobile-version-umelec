@@ -13,6 +13,7 @@ object FirebaseStorageHelper {
     private val storage: FirebaseStorage = FirebaseStorage.getInstance()
     private const val TAG = "FirebaseStorageHelper"
     private const val CANDIDATES_FOLDER = "candidate_photos"
+    private const val VOTER_CORS_FOLDER = "voter_cors"
 
     /**
      * Upload a candidate photo to Firebase Storage
@@ -114,5 +115,55 @@ object FirebaseStorageHelper {
     fun isFirebaseStorageUrl(url: String?): Boolean {
         return url?.contains("firebasestorage.googleapis.com") == true ||
                url?.contains("firebasestorage.app") == true
+    }
+
+    /**
+     * Upload a voter's Certificate of Registration to Firebase Storage.
+     */
+    fun uploadVoterCor(
+        corUri: Uri,
+        userId: String,
+        fileName: String,
+        mimeType: String?,
+        onSuccess: (String) -> Unit,
+        onFailure: (String) -> Unit,
+        onProgress: ((Int) -> Unit)? = null
+    ) {
+        try {
+            val safeFileName = fileName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val storageFileName = "${UUID.randomUUID()}_$safeFileName"
+            val corRef: StorageReference = storage.reference
+                .child(VOTER_CORS_FOLDER)
+                .child(userId)
+                .child(storageFileName)
+
+            val metadata = com.google.firebase.storage.StorageMetadata.Builder()
+                .setContentType(mimeType ?: "application/octet-stream")
+                .build()
+
+            val uploadTask = corRef.putFile(corUri, metadata)
+
+            onProgress?.let { progressCallback ->
+                uploadTask.addOnProgressListener { taskSnapshot ->
+                    val progress = (100.0 * taskSnapshot.bytesTransferred / taskSnapshot.totalByteCount).toInt()
+                    progressCallback(progress)
+                }
+            }
+
+            uploadTask.addOnSuccessListener {
+                corRef.downloadUrl.addOnSuccessListener { downloadUri ->
+                    onSuccess(downloadUri.toString())
+                }.addOnFailureListener { exception ->
+                    Log.e(TAG, "Failed to get COR download URL: ${exception.message}", exception)
+                    onFailure("Failed to get download URL: ${exception.message}")
+                }
+            }.addOnFailureListener { exception ->
+                Log.e(TAG, "COR upload failed for user $userId: ${exception.message}", exception)
+                onFailure("Upload failed: ${exception.message}")
+            }
+        } catch (exception: Exception) {
+            Log.e(TAG, "Error starting COR upload: ${exception.message}", exception)
+            onFailure("Error starting upload: ${exception.message}")
+        }
     }
 }
