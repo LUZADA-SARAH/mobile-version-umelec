@@ -101,6 +101,12 @@ object FirestoreVoteHelper {
                     .addOnSuccessListener {
                         Log.d(TAG, "Vote submitted successfully: $voteId")
                         onSuccess(voteId)
+
+                        AuditLogHelper.logAction(
+                            action = "Vote Submitted",
+                            details = "User submitted a vote for election $electionId"
+                        )
+
                     }
                     .addOnFailureListener { exception ->
                         Log.e(TAG, "Error submitting vote: ${exception.message}", exception)

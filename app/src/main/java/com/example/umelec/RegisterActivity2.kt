@@ -76,9 +76,9 @@ class RegisterActivity2 : AppCompatActivity() {
             "BS Accountancy (BSA)",
             "BS Management Accounting (BSMA)"
         ),
-        "College of Computing and Information Science (CCIS)" to listOf(
-            "Bachelor of Science in Computer Science (Application Development Elective Track)",
-            "Bachelor of Science in Information Technology (Information and Network Security Elective Track)",
+        "College of Computing and Information Sciences (CCIS)" to listOf(
+            "BS Computer Science (Application Development Elective Track)",
+            "BS Information Technology (Information and Network Security Elective Track)",
             "Diploma in Application Development",
             "Diploma in Computer Network Administration"
         ),
@@ -519,18 +519,17 @@ class RegisterActivity2 : AppCompatActivity() {
             hideKeyboardAndClearFocus()
 
             val currentUser = FirebaseAuthHelper.getCurrentUser()
+
             if (currentUser == null) {
-                val intent = Intent(this, Login::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
+                Toast.makeText(this, "User not logged in.", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, Login::class.java))
                 finish()
-                @Suppress("DEPRECATION")
-                overridePendingTransition(0, 0)
                 return@setOnClickListener
             }
 
             val corUri = selectedCorUri
             val corFileName = selectedCorFileName ?: "cor_document"
+
             if (!areAllFieldsValid() || corUri == null) {
                 updateConfirmButtonState()
                 updateCorRequirementState()
@@ -540,12 +539,20 @@ class RegisterActivity2 : AppCompatActivity() {
 
             btnConfirm.isEnabled = false
 
+            // 🔍 DEBUG LOGS (IMPORTANT)
+            android.util.Log.d("UPLOAD_DEBUG", "User ID: ${currentUser.uid}")
+            android.util.Log.d("UPLOAD_DEBUG", "File Name: $corFileName")
+            android.util.Log.d("UPLOAD_DEBUG", "URI: $corUri")
+
             FirebaseStorageHelper.uploadVoterCor(
                 corUri = corUri,
                 userId = currentUser.uid,
                 fileName = corFileName,
                 mimeType = contentResolver.getType(corUri),
                 onSuccess = { corDownloadUrl ->
+
+                    android.util.Log.d("UPLOAD_SUCCESS", "Download URL: $corDownloadUrl")
+
                     val userData = hashMapOf<String, Any>(
                         "studentId" to inputStudentID.text.toString().trim(),
                         "firstname" to inputFirstname.text.toString().trim(),
@@ -565,28 +572,28 @@ class RegisterActivity2 : AppCompatActivity() {
                         userId = currentUser.uid,
                         userData = userData,
                         onSuccess = {
-                            val intent = Intent(this, RegisterActivity3::class.java)
-                            startActivity(intent)
+                            Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show()
+                            startActivity(Intent(this, RegisterActivity3::class.java))
                         },
                         onFailure = { errorMessage ->
                             btnConfirm.isEnabled = true
-                            val displayMessage = when {
-                                errorMessage.contains("PERMISSION_DENIED", ignoreCase = true) ->
-                                    "Permission denied. Please check your internet connection and try again."
-                                errorMessage.contains("network", ignoreCase = true) ->
-                                    "Network error. Please check your internet connection and try again."
-                                errorMessage.contains("already exists", ignoreCase = true) ->
-                                    "User data already exists. Please continue to the next step."
-                                else ->
-                                    "Failed to save user data: $errorMessage"
-                            }
-                            showRegistrationErrorDialog(displayMessage)
+
+                            android.util.Log.e("FIRESTORE_ERROR", errorMessage)
+
+                            showRegistrationErrorDialog(
+                                "Failed to save user data:\n$errorMessage"
+                            )
                         }
                     )
                 },
                 onFailure = { errorMessage ->
                     btnConfirm.isEnabled = true
-                    showRegistrationErrorDialog("Failed to upload COR: $errorMessage")
+
+                    android.util.Log.e("UPLOAD_ERROR", errorMessage)
+
+                    showRegistrationErrorDialog(
+                        "Upload failed:\n$errorMessage"
+                    )
                 }
             )
         }

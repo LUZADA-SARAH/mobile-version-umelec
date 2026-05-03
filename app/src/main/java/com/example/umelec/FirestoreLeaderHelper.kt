@@ -94,8 +94,15 @@ object FirestoreLeaderHelper {
                             .add(electionData)
                             .addOnSuccessListener { documentReference ->
                                 Log.d(TAG, "Election created: ${documentReference.id}")
+
+                                AuditLogHelper.logAction(
+                                    action = "Election Created",
+                                    details = "Created election: $title",
+                                )
+
                                 onSuccess(documentReference.id)
                             }
+
                             .addOnFailureListener { exception ->
                                 Log.e(TAG, "Error creating election: ${exception.message}", exception)
                                 onFailure(exception.message ?: "Failed to create election")

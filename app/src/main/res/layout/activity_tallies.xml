@@ -40,20 +40,20 @@
 
         <TextView
             android:id="@+id/TallyTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Live Tallies"
-            android:textSize="32sp"
+            android:layout_width="297dp"
+            android:layout_height="53dp"
             android:fontFamily="@font/montserrat_bold"
-            android:textColor="#313131"
             android:gravity="center_horizontal"
             android:maxLines="2"
-            app:layout_constraintTop_toTopOf="parent"
+            android:text="Live Tallies"
+            android:textColor="#313131"
+            android:textSize="32sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/Back_Button_Wrapper"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            />
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/Back_Button_Wrapper"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

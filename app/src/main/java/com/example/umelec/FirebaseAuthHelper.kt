@@ -42,6 +42,10 @@ object FirebaseAuthHelper {
                 if (task.isSuccessful) {
                     val user = task.result?.user
                     if (user != null) {
+                        AuditLogHelper.logAction(
+                            action = "User Login",
+                            details = "User signed in successfully"
+                        )
                         onSuccess(user)
                     } else {
                         onFailure("Sign in failed: User is null")

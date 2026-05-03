@@ -1,13 +1,15 @@
 [versions]
-agp = "9.2.0"
-kotlin = "2.2.10"
-coreKtx = "1.17.0"
+agp = "8.7.2"
+kotlin = "1.9.24"
+# I-downgrade natin 'to para hindi magreklamo ang AGP 8.7.2
+activity = "1.9.3"
+# I-check din natin 'tong iba baka sumunod na mag-error   # Safe version para hindi mag-conflict sa Compose/Dependencies
+coreKtx = "1.12.0"      # Downgrade nang konti para safe sa AGP 8.7
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 appcompat = "1.7.1"
 material = "1.13.0"
-activity = "1.11.0"
 constraintlayout = "2.2.1"
 
 [libraries]
