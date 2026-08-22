@@ -24,7 +24,7 @@ object VoteCryptographyHelper {
         val publicKey: String,  // Base64 encoded public key
         val privateKey: String   // Base64 encoded private key
     )
-
+    
     /**
      * Generate DSA key pair for vote submission
      * @return DSAKeyPair containing base64-encoded public and private keys
